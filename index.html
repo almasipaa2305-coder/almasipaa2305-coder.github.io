@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alma Syifa Nur Aliyah – Portfolio</title>
+<meta name="description" content="Portfolio of Alma Syifa Nur Aliyah, Management student in the Excellent Class at MNC University: experience, awards, coursework, and gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f2f3; --blush:#f0dde1; --rose:#c78b99; --rose-d:#a4606f; --grey:#8b8387; --ink:#3a3438; --line:#e3d6d9; --white:#fffdfd;
+  --serif:"Bodoni Moda",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--rose-d)}
+:focus-visible{outline:3px solid var(--rose-d);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(247,242,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px}
+nav b{font:700 18px var(--serif);margin-right:auto;padding-right:16px}
+nav button,nav a{font:500 15px var(--sans);color:var(--ink);text-decoration:none;background:none;border:0;border-radius:99px;padding:7px 16px;cursor:pointer}
+nav button:hover,nav a:hover{background:var(--blush);color:var(--rose-d)}
+.sheet.wide{width:min(900px,94vw)}
+.sheet .sub{margin-bottom:16px}
+.courses{border-top:1.5px solid var(--ink)}
+.courses details{border-bottom:1px solid var(--line)}
+.courses summary{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:16px 4px;cursor:pointer;font:600 18px var(--sans);list-style:none}
+.courses summary::-webkit-details-marker{display:none}
+.courses summary::after{content:"+";color:var(--rose-d);font-weight:600;margin-left:8px}
+.courses details[open] summary::after{content:"–"}
+.courses summary span{margin-right:auto}
+.courses summary em{font:500 14px var(--sans);color:var(--grey);font-style:normal}
+.asg{padding:14px 4px 16px;border-top:1px dashed var(--line)}
+.asg h4{font:600 17px var(--sans)}
+.asg p{color:#5b5256;max-width:62ch;margin-top:2px}
+/* hero */
+.hero{background:linear-gradient(120deg,var(--blush) 0%,#e9e1e3 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end;min-height:600px}
+.hero .txt{padding:64px 0}
+.hero h1{font:700 clamp(40px,6.5vw,76px)/1.02 var(--serif);letter-spacing:-.02em}
+.hero .role{font:600 18px/1.4 var(--sans);color:var(--rose-d);margin-top:16px}
+.hero .about{margin-top:16px;max-width:52ch;color:#4d4448}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{font:600 16px var(--sans);padding:12px 24px;border-radius:99px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;display:inline-block}
+.btn.solid{background:var(--ink);color:var(--white)}
+.btn:hover{background:var(--rose-d);border-color:var(--rose-d);color:var(--white)}
+.hero figure{align-self:end;justify-self:center;width:min(380px,100%);height:540px;border-radius:190px 190px 0 0;background:#fff;overflow:hidden}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .txt{padding:44px 0 0}.hero figure{height:420px;width:300px}}
+
+/* explore cards */
+.explore{padding:56px 0 8px}
+.explore h2{font:700 clamp(26px,4vw,36px)/1.1 var(--serif);margin-bottom:6px}
+.explore .sub{color:var(--grey);margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{text-align:left;font:inherit;background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:20px;cursor:pointer;color:var(--ink);display:block;width:100%}
+.card b{display:block;font:700 22px var(--serif)}
+.card span{display:block;color:var(--grey);font-size:15px;margin-top:2px}
+.card:hover{border-color:var(--rose)}
+.card[aria-expanded=true]{background:var(--blush);border-color:var(--rose-d)}
+.card i{float:right;font-style:normal;color:var(--rose-d);font-weight:600;transition:transform .2s}
+.card[aria-expanded=true] i{transform:rotate(45deg)}
+.panel{margin-top:22px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:28px 30px}
+.panel[hidden]{display:none}
+.panel h3{font:700 28px var(--serif);margin-bottom:4px}
+.panel .sub{margin-bottom:18px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:500 15px var(--sans);padding:7px 18px;border-radius:99px;border:1.5px solid var(--rose);background:transparent;color:var(--rose-d);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--rose-d);border-color:var(--rose-d);color:var(--white)}
+.list{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:130px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .when{font:600 14px var(--sans);color:var(--rose-d)}
+.row h4{font:600 18px/1.3 var(--sans)}
+.row .org{color:var(--grey);font-weight:500}
+.row p{margin-top:4px;color:#5b5256;max-width:62ch}
+.proof{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.proof button,.proof a{font:600 13px var(--sans);background:var(--blush);color:#6e4650;border:0;border-radius:99px;padding:4px 14px;cursor:pointer;text-decoration:none}
+.proof button:hover,.proof a:hover{background:var(--rose-d);color:var(--white)}
+@media(max-width:700px){.row{grid-template-columns:1fr}.panel{padding:22px 18px}}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.award{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.award.top{background:var(--blush);border-color:#e6c9cf}
+.award b{display:block;font:600 16px/1.35 var(--sans)}
+.award span{color:var(--grey);font-size:14px;display:block}
+.gallery{columns:3 240px;column-gap:14px}
+.gallery figure{break-inside:avoid;margin-bottom:14px;background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.gallery img{display:block;width:100%;cursor:zoom-in;min-height:110px;background:var(--blush)}
+.gallery figcaption{padding:10px 12px;font-size:14px}
+.gallery figcaption b{display:block;font:600 15px var(--sans)}
+.gallery figcaption span{color:var(--rose-d)}
+.empty{padding:24px;border:2px dashed var(--line);border-radius:10px;color:var(--grey)}
+
+/* footer */
+footer{margin-top:80px;background:var(--ink);color:#e9dfe1;padding:56px 0 40px}
+footer h2{font:700 36px var(--serif);color:var(--white)}
+footer ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px}
+footer a{color:var(--blush)}
+footer li button{font:inherit;color:var(--blush);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+footer small{display:block;margin-top:30px;color:#a79ea1}
+
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;margin:auto}
+dialog::backdrop{background:rgba(58,52,56,.6);backdrop-filter:blur(3px)}
+.sheet{background:var(--white);border-radius:14px;padding:36px 40px 32px;position:relative;width:min(760px,94vw);max-height:90vh;overflow:auto}
+.close{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--white);font:500 22px var(--sans);cursor:pointer;line-height:1}
+.close:hover{background:var(--blush)}
+.sheet h3{font:700 30px/1.1 var(--serif);margin-bottom:10px}
+.sheet h5{font:700 19px var(--serif);margin:22px 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--blush);color:#6e4650;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:500}
+.sheet .cta .btn{font-size:15px}
+#lb{max-width:94vw}
+#lb img{max-width:94vw;max-height:88vh;display:block;border-radius:8px}
+@media(max-width:640px){.sheet{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card i{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Alma Syifa</b>
+  <button type="button" data-sec="experience">Experience</button>
+  <button type="button" data-sec="awards">Awards</button>
+  <button type="button" data-sec="coursework">Coursework</button>
+  <button type="button" data-sec="gallery">Gallery</button>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Alma Syifa<br>Nur Aliyah</h1>
+      <p class="role">Management student, Excellent Class, MNC University</p>
+      <p class="about" id="about-short"></p>
+      <div class="cta">
+        <button type="button" class="btn solid" id="open-about">More about me</button>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+    <figure><img src="images/foto-profil.jpg" alt="Portrait of Alma Syifa Nur Aliyah"></figure>
+  </div>
+</header>
+
+
+<footer id="contact"><div class="wrap">
+  <h2>Let’s connect</h2>
+  <ul id="contacts"></ul>
+  <small>© 2026 Alma Syifa Nur Aliyah</small>
+</div></footer>
+
+<dialog id="sec" aria-label="Section"><div class="sheet wide">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <div id="sec-body"></div>
+</div></dialog>
+
+<dialog id="about" aria-label="About me"><div class="sheet">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <h3>About me</h3>
+  <p id="a-summary"></p>
+  <h5>Goals</h5><p id="a-goal"></p>
+  <h5>Education</h5><div id="a-edu"></div>
+  <h5>Hard skills</h5><div class="chips" id="a-hard"></div>
+  <h5>Soft skills</h5><div class="chips" id="a-soft"></div>
+</div></dialog>
+
+<dialog id="cv" aria-label="Request CV access"><div class="sheet">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <h3>Request my CV</h3>
+  <p>My CV is private. Send me a request and I will share it after verifying who you are.</p>
+  <div class="cta" id="cv-actions"></div>
+</div></dialog>
+
+<dialog id="lb"><img alt=""></dialog>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK ONLY. The whole site is built from DATA.
+   - Proof ("proof"): put image or PDF in images/bukti/ and write the path,
+     e.g. proof:["images/bukti/sertifikat-juara1.jpg"]. Images open in a
+     viewer, PDFs open in a new tab. Leave "" or [] if there is none yet.
+   - Gallery photos: put them in images/ and fill "gallery".
+   - Coursework files: put them in files/ and fill "coursework".
+   ============================================================ */
+const DATA = {
+  aboutShort: "Hi, I’m Alma, a first-year Management student focused on public speaking, branding, and content creation. I learn by doing: hosting events, joining competitions, and volunteering. My goal is to grow into a business and communication professional who builds strong brands and makes a real impact.",
+  summary: "First-year Management student at MNC University with experience in public speaking, media, organizations, and promotion since high school. Active as Education Influencer Ambassador of NTB 2025, with a background in publication, documentation, event management, volunteering, and hosting as Master of Ceremony. Interested in business, marketing, branding, and content creation.",
+  goal: "To keep developing my skills in media, business, and communication, and to build a career in marketing and branding.",
+  education: [
+    ["2026 – present", "MNC University", "Bachelor of Management, Excellent Class"],
+    ["2023 – 2026", "SMA Lenterahati Islamic Boarding School", "Science track (IPA), Eligible Student"]
+  ],
+  hard: ["Microsoft 365","Canva","Google Workspace","Public Speaking","Event Management","Social Media Management","Documentation & Photography"],
+  soft: ["Leadership","Communication","Teamwork","Time Management","Problem Solving","Adaptability","Creativity","Confidence"],
+
+  experience: {
+    "Organizations": [
+      { when:"2026", role:"Secretary 1", org:"WANACITRA Community, MNC University", desc:"Manages administration, correspondence, and documentation; archives reports for the nature-lover community.", proof:[] },
+      { when:"2026", role:"Volunteer Management", org:"Nera Green Community", desc:"Supports volunteer coordination for environmental and social programs.", proof:[] },
+      { when:"2026", role:"Volunteer", org:"Onrust Fest 2026, North Jakarta", desc:"Worked with the committee and fellow volunteers on the ground.", proof:[] },
+      { when:"2026", role:"Volunteer, Speaker Division", org:"SpekiX", desc:"Served as a volunteer in the speaker division.", proof:[] },
+      { when:"2025 – 2026", role:"Education Influencer Ambassador", org:"PPPI NTB", desc:"Ran education campaigns on social media and represented the organization at community events.", proof:[] },
+      { when:"2025 – 2026", role:"Tourism Ambassador", org:"Nusa Tenggara Barat", desc:"Promoted regional tourism and culture through events and digital media.", proof:[] },
+      { when:"2025 – 2026", role:"Member, PDK Division", org:"Putera Puteri Pendidikan NTB", desc:"Handled incoming and outgoing official letters and document archiving.", proof:[] },
+      { when:"2024 – 2025", role:"Deputy Head, Publication & Documentation", org:"ORSILA", desc:"Coordinated publication and documentation of organization activities.", proof:[] },
+      { when:"2024 – 2025", role:"Secretary & Treasurer", org:"MPLS Committee, SMA Lenterahati", desc:"Managed administration, budget, and financial reports for the orientation program.", proof:[] },
+      { when:"2023 – 2024", role:"Class Treasurer", org:"SMA Lenterahati Islamic Boarding School", desc:"Managed class finances transparently and reported to the homeroom teacher.", proof:[] }
+    ],
+    "Professional": [
+      { when:"2026", role:"Brand Ambassador", org:"Pop Survey 12", desc:"Promoted the survey on social media and invited respondents to take part.", proof:[] },
+      { when:"2026", role:"Wedding Master of Ceremony (freelance)", org:"", desc:"Led wedding programs and coordinated with families, vendors, and the event team.", proof:[] },
+      { when:"2026", role:"Master of Ceremony", org:"Takhassus Public Test, Pondok Pesantren Modern Lenterahati", desc:"Hosted the event from opening to closing together with the committee and speakers.", proof:[] },
+      { when:"2023", role:"Master of Ceremony", org:"Teachers’ Day, Pondok Pesantren Modern Lenterahati", desc:"Hosted the commemoration and engaged guests and participants.", proof:[] },
+      { when:"2023", role:"Master of Ceremony", org:"National Santri Day Ceremony", desc:"Led an official ceremony in formal, professional language.", proof:[] },
+      { when:"2023", role:"Master of Ceremony", org:"78th Indonesian Independence Day Ceremony", desc:"Led the ceremony according to the program and coordinated with the ceremony supervisor.", proof:[] }
+    ]
+  },
+
+  awards: [
+    { top:true, t:"Gold Medal, Video Creator (national level)", s:"Video competition themed on the talents and motivation of high-achieving young people · 2026", proof:[] },
+    { top:true, t:"1st Place, Creative Video Competition", s:"PPDB SMA Lenterahati Islamic Boarding School · 2026", proof:[] },
+    { top:true, t:"Education Influencer Ambassador of NTB", s:"2025", proof:[] },
+    { top:true, t:"Gold Medal, National Geography Olympiad (SMA)", s:"2023", proof:[] },
+    { top:true, t:"Gold Medal, National Biology Olympiad (SMA)", s:"2023", proof:[] },
+    { t:"Best Top Model, Puteri Pendidikan NTB", s:"2025", proof:[] },
+    { t:"Best Photogenic, Duta Pariwisata NTB", s:"2025", proof:[] },
+    { t:"Top 10 Articles, writing competition “From NTB for Nusantara”", s:"2025", proof:[] },
+    { t:"Finalist, FLS3N Short Film (district level)", s:"2025", proof:[] },
+    { t:"Finalist, Musabaqah Syarhil Qur’an, Gebyar Seni Dakwah IV (national)", s:"2024", proof:[] },
+    { t:"Favorite Winner, Video Cover Competition", s:"SMA Lenterahati Islamic Boarding School", proof:[] },
+    { t:"Jayyid (good) rating, Qur’an memorization of 7 juz", s:"", proof:[] },
+    { t:"Organized the P5 festival bazaar", s:"SMA · 2025", proof:[] },
+    { t:"Participant, Scout Creative Fantastic II", s:"Java, Bali, Nusra · 2023", proof:[] }
+  ],
+
+  /* Coursework, class R1_EX_MNJ. Add an assignment inside the right course's items: [ ]. Example:
+     { title:"SWOT & PESTLE analysis", desc:"Strategy analysis for one company.", file:"files/manajemen-swot.pdf" }
+     Images (.png/.jpg) open in a viewer, PDFs open in a new tab. */
+  coursework: {
+    classCode: "R1_EX_MNJ",
+    courses: [
+      { name:"Mathematics for Economics & Business", items:[
+        { title:"Series, compound interest, and population growth", desc:"Arithmetic series for business profit, compound interest comparing two banks, present value of savings, and geometric growth and decay of city and village populations.", file:"files/matematika-deret-bunga-majemuk.pdf" },
+        { title:"Geometric series: gift options and coffee chain investment (handwritten)", desc:"Handwritten comparison of two gift options and of two coffee chains expanding outlets, using arithmetic and geometric series to decide which is better.", file:"files/matematika-deret-geometri-hadiah-kopi.pdf" },
+        { title:"Linear functions in economics and business", desc:"Ten problems on supply and demand functions, market equilibrium, price controls, taxes and subsidies, elasticity, consumer and producer surplus, and pricing for streaming, electricity, housing, and plastic bags.", file:"files/matematika-fungsi-linear-ekonomi.pdf" },
+        { title:"Market functions: equilibrium, tax, and subsidy (handwritten)", desc:"Handwritten work on a market model: shortage and surplus, equilibrium price, the effect of a tax and a subsidy, followed by a short reflection and conclusion.", file:"files/matematika-fungsi-pasar-tulisan-tangan.pdf" }
+      ] },
+      { name:"Introduction to Economics", items:[
+        { title:"Essay: Consumer and producer behavior at Ayam Bersih Berkah", desc:"Essay on a fried chicken outlet in Salemba, Central Jakarta, based on field observation and an interview with staff: why consumers choose the product, how they adjust to budgets, how the producer manages labor, materials, and technology, and recommendations for the business.", file:"files/ekonomi-esai-ayam-bersih-berkah.pdf" }
+      ] },
+      { name:"Content Creation", items:[] },
+      { name:"Integrated Business", items:[
+        { title:"9-Block Business Model Canvas: PanenKu", desc:"Hand-drawn canvas for PanenKu, a hydroponic vegetable business that brings produce from the garden straight to the home.", file:"files/bisnis-terintegrasi-bmc-panenku.png" },
+        { title:"Case Study: Amazon Alexa", desc:"Group presentation on how AI in Alexa and Alexa+ optimizes a brand’s digital marketing, with opportunities and risks for brands.", file:"files/bisnis-terintegrasi-studi-kasus-amazon-alexa.pdf" }
+      ] },
+      { name:"Introduction to Management", items:[] },
+      { name:"Introduction to Accounting", items:[
+        { title:"Assignment 1: Accounting in Action (Chapter 1)", desc:"Classifying items as assets, liabilities, or equity (E1.5), the effect of transactions on the accounting equation (E1.6), and a tabular analysis of April transactions for a travel agency (P1.1).", file:"files/akuntansi-assignment-1-accounting-in-action.pdf" },
+        { title:"Assignment 2: Accounting in Action (Chapter 1)", desc:"Net income and statement of financial position for Bear Park Ltd. (E1.14), transaction analysis and monthly net income for Kang & Co. (E1.8), and financial statements for Park Flying School Ltd. (P1.3).", file:"files/akuntansi-assignment-2-accounting-in-action.pdf" },
+        { title:"Assignment 3: The Recording Process (Chapter 2)", desc:"General journal entries (E2.2, E2.9), then journalizing, ledger posting, and a trial balance for a dental practice (P2.2).", file:"files/akuntansi-assignment-3-recording-process.pdf" }
+      ] },
+      { name:"Business Communication & Negotiation", items:[] },
+      { name:"Data Literacy & Digital Technology", items:[
+        { title:"Reflection: BPS Pekanbaru data challenge", desc:"Written reflection on checking a raw dataset against the official BPS Kota Pekanbaru table: the six errors found, why made-up numbers are never acceptable, and the evidence that the cleaned data is ready for analysis.", file:"files/literasi-data-refleksi-bps-pekanbaru.docx" }
+      ] }
+    ]
+  },
+
+  /* To fill later. category: Seminar | Competition | Organization | Hiking | Other. Example:
+     { img:"images/seminar-1.jpg", title:"National Seminar", cat:"Seminar", date:"Nov 2026" } */
+  gallery: [],
+
+  /* Contact. Phone/WhatsApp number below uses the format from your CV. */
+  phone: "6285338600652", phoneShown: "+62 853 3860 0652",
+  email: "almasipaa2305@gmail.com",
+  instagram: "allsynrh_",
+  linkedin: "https://www.linkedin.com/in/alma-syifa-nur-aliyah-147635415",
+  github: "https://github.com/almasipaa2305-coder",
+
+  /* CV is NOT stored on this site. Paste the Google Drive share link here
+     (file set to "Restricted") so visitors must request access from you. */
+  cvLink: ""
+};
+
+/* ---------------- helpers ---------------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isImg = p => /\.(jpe?g|png|gif|webp|avif)$/i.test(p);
+const list = v => Array.isArray(v) ? v : (v ? [v] : []);
+function proofHTML(v){
+  const ps = list(v); if (!ps.length) return "";
+  return `<div class="proof">` + ps.map((p,i) => {
+    const label = ps.length > 1 ? `View proof ${i+1}` : "View proof";
+    return isImg(p) ? `<button type="button" data-img="${esc(p)}">${label}</button>`
+                    : `<a href="${esc(p)}" target="_blank" rel="noopener">${label}</a>`;
+  }).join("") + `</div>`;
+}
+
+/* ---------------- hero + about ---------------- */
+$("about-short").textContent = DATA.aboutShort;
+$("a-summary").textContent = DATA.summary;
+$("a-goal").textContent = DATA.goal;
+$("a-edu").innerHTML = DATA.education.map(([w,o,d]) =>
+  `<div class="row" style="padding:10px 0"><span class="when">${esc(w)}</span><div><h4>${esc(o)}</h4><p>${esc(d)}</p></div></div>`).join("");
+$("a-hard").innerHTML = DATA.hard.map(s => `<span>${esc(s)}</span>`).join("");
+$("a-soft").innerHTML = DATA.soft.map(s => `<span>${esc(s)}</span>`).join("");
+
+/* ---------------- dialogs ---------------- */
+document.querySelectorAll("dialog:not(#lb) .close").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+$("open-about").addEventListener("click", () => $("about").showModal());
+function openImg(src){ $("lb").querySelector("img").src = src; $("lb").showModal(); }
+
+/* ---------------- sections (open from top menu) ---------------- */
+const expKeys = Object.keys(DATA.experience);
+const SECTIONS = { experience:renderExperience, awards:renderAwards, coursework:renderCourse, gallery:renderGallery };
+let currentSec = null;
+function openSection(id){
+  currentSec = id;
+  SECTIONS[id]($("sec-body"));
+  if (!$("sec").open) $("sec").showModal();
+  $("sec").querySelector(".sheet").scrollTop = 0;
+}
+document.querySelectorAll("nav [data-sec]").forEach(b => b.addEventListener("click", () => openSection(b.dataset.sec)));
+$("sec-body").addEventListener("click", e => {
+  const b = e.target.closest("[data-img]"); if (b) openImg(b.dataset.img);
+  if (e.target.tagName === "IMG" && e.target.closest(".gallery")) openImg(e.target.src);
+});
+
+let expActive = expKeys[0];
+function renderExperience(p){
+  const rows = DATA.experience[expActive].map(x => `
+    <div class="row"><span class="when">${esc(x.when)}</span>
+    <div><h4>${esc(x.role)}${x.org ? ` <span class="org">· ${esc(x.org)}</span>` : ""}</h4><p>${esc(x.desc)}</p>${proofHTML(x.proof)}</div></div>`).join("");
+  p.innerHTML = `<h3>Experience</h3><p class="sub" style="color:var(--grey)">Organizations and professional work.</p>
+    <div class="tabs">${expKeys.map(k => `<button type="button" data-tab="${esc(k)}" aria-pressed="${k===expActive}">${esc(k)}</button>`).join("")}</div>
+    <div class="list">${rows}</div>`;
+  p.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { expActive = b.dataset.tab; renderExperience(p); }));
+}
+function renderAwards(p){
+  p.innerHTML = `<h3>Awards &amp; achievements</h3><p class="sub" style="color:var(--grey)">Competitions, titles, and recognition so far.</p>
+    <div class="awards">${DATA.awards.map(a => `<div class="award${a.top?" top":""}"><b>${esc(a.t)}</b>${a.s ? `<span>${esc(a.s)}</span>` : ""}${proofHTML(a.proof)}</div>`).join("")}</div>`;
+}
+function fileBtn(f, label){
+  return isImg(f) ? `<button type="button" data-img="${esc(f)}">${label}</button>` : `<a href="${esc(f)}" target="_blank" rel="noopener">${label}</a>`;
+}
+function renderCourse(p){
+  const cw = DATA.coursework;
+  const groups = cw.courses.map(c => {
+    const n = c.items.length;
+    const body = n ? c.items.map(i => `<div class="asg"><h4>${esc(i.title)}</h4><p>${esc(i.desc)}</p>${i.file ? `<div class="proof">${fileBtn(i.file, isImg(i.file) ? "View assignment" : "Open file")}</div>` : ""}</div>`).join("")
+                   : `<p class="empty" style="margin:6px 0 14px">Assignments will be added here.</p>`;
+    return `<details${n ? " open" : ""}><summary><span>${esc(c.name)}</span><em>${n ? n + (n > 1 ? " assignments" : " assignment") : "Coming soon"}</em></summary>${body}</details>`;
+  }).join("");
+  p.innerHTML = `<h3>Coursework</h3><p class="sub" style="color:var(--grey)">Assignments from my first semester, class ${esc(cw.classCode)}.</p><div class="courses">${groups}</div>`;
+}
+let galActive = "All";
+function renderGallery(p){
+  const cats = ["All", ...new Set(DATA.gallery.map(g => g.cat))];
+  const items = DATA.gallery.filter(g => galActive === "All" || g.cat === galActive);
+  const body = DATA.gallery.length ? `<div class="gallery">${items.map(g => `<figure><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy"><figcaption><b>${esc(g.title)}</b><span>${esc(g.cat)} · ${esc(g.date)}</span></figcaption></figure>`).join("")}</div>`
+    : `<p class="empty">Photos from seminars, competitions, and trips will appear here.</p>`;
+  p.innerHTML = `<h3>Gallery</h3><p class="sub" style="color:var(--grey)">Seminars, competitions, organization events, and hiking trips.</p>
+    ${DATA.gallery.length ? `<div class="tabs">${cats.map(c => `<button type="button" data-tab="${esc(c)}" aria-pressed="${c===galActive}">${esc(c)}</button>`).join("")}</div>` : ""}${body}`;
+  p.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { galActive = b.dataset.tab; renderGallery(p); }));
+}
+
+/* ---------------- contact + gated CV ---------------- */
+const waText = encodeURIComponent("Hello Alma, I would like to request access to your CV. My name and purpose: ");
+const mailHref = `mailto:${DATA.email}?subject=${encodeURIComponent("CV access request")}&body=${encodeURIComponent("Hello Alma,\n\nI would like to request access to your CV.\n\nName:\nInstitution/Company:\nPurpose:\n")}`;
+$("contacts").innerHTML = `
+  <li>Email: <a href="mailto:${esc(DATA.email)}">${esc(DATA.email)}</a></li>
+  <li>Phone / WhatsApp: <a href="https://wa.me/${esc(DATA.phone)}" target="_blank" rel="noopener">${esc(DATA.phoneShown)}</a></li>
+  <li>Instagram: <a href="https://instagram.com/${esc(DATA.instagram)}" target="_blank" rel="noopener">@${esc(DATA.instagram)}</a></li>
+  <li>LinkedIn: <a href="${esc(DATA.linkedin)}" target="_blank" rel="noopener">Alma Syifa Nur Aliyah</a></li>
+  <li>GitHub: <a href="${esc(DATA.github)}" target="_blank" rel="noopener">almasipaa2305-coder</a></li>
+  <li>CV: <button type="button" id="open-cv">Request access</button></li>`;
+$("cv-actions").innerHTML =
+  (DATA.cvLink ? `<a class="btn solid" href="${esc(DATA.cvLink)}" target="_blank" rel="noopener">Open CV (request access on Google Drive)</a>` : "") +
+  `<a class="btn${DATA.cvLink ? "" : " solid"}" href="https://wa.me/${esc(DATA.phone)}?text=${waText}" target="_blank" rel="noopener">Request via WhatsApp</a>
+   <a class="btn" href="${mailHref}">Request via email</a>`;
+$("open-cv").addEventListener("click", () => $("cv").showModal());
+</script>
+</body>
+</html>
